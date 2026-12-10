@@ -8,7 +8,7 @@
   "homepage": "https://compressor.app",
   "repository": { "type": "git", "url": "https://github.com/compressor-app/compressor-zapier" },
   "main": "index.js",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
     "validate": "zapier-platform validate",
