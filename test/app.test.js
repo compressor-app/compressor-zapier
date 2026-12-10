@@ -84,6 +84,33 @@ test("Compress File starts a job with a callback, sending only what was set", as
     assert.match(requests[0].body.webhook.url, /^https?:\/\//);
 });
 
+test("a test in the Zap editor waits for the job and shows the real result", async () => {
+    let polls = 0;
+
+    answer = (request) => {
+        if (request.method === "POST") {
+            return { status: 202, body: { id: JOB.id, status: "enqueued" } };
+        }
+
+        return { status: 200, body: ++polls < 2 ? { id: JOB.id, status: "processing" } : JOB };
+    };
+
+    const result = await appTester(App.creates.compress.operation.perform, bundle({ file: "https://example.com/photo.jpg" }, { meta: { isLoadingSample: true } }));
+
+    // No callback here: the editor would not wait for it.
+    assert.deepEqual(requests[0].body, { url: "https://example.com/photo.jpg", async: true });
+    assert.equal(requests.at(-1).path, `/v1/jobs/${JOB.id}`);
+    assert.equal(result.status, "completed");
+    assert.equal(result.saved_percent, 75);
+    assert.match(result.file, /^hydrate/);
+});
+
+test("a test in the Zap editor fails with the reason when the job fails", async () => {
+    answer = (request) => (request.method === "POST" ? { status: 202, body: { id: JOB.id, status: "enqueued" } } : { status: 200, body: { id: JOB.id, status: "failed", error: { code: "unsupported_format", message: "x" } } });
+
+    await assert.rejects(appTester(App.creates.compress.operation.perform, bundle({ file: "u" }, { meta: { isLoadingSample: true } })), /does not support this file format/);
+});
+
 test("the options of the step become the options of the API", async () => {
     const { body } = require("../lib/request");
 

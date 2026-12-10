@@ -16,10 +16,50 @@ function finished(z, job) {
     return fields;
 }
 
+// How long a test in the Zap editor waits for the job, under the 30 seconds a step may run.
+const TEST_WAIT = 22000;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// A test in the Zap editor does not wait for callbacks: it shows whatever this
+// function returns. So there the job is started without one and awaited here,
+// which gives the editor a real result to map into the next steps.
+async function performTest(z, bundle) {
+    const started = await z.request({
+        method: "POST",
+        url: `${BASE}/v1/fetch`,
+        body: { ...body(bundle.inputData), async: true }
+    });
+
+    const deadline = Date.now() + TEST_WAIT;
+    let job = started.data;
+
+    while (job.status !== "completed" && job.status !== "failed" && Date.now() < deadline) {
+        await sleep(1000);
+        job = (await z.request({ url: `${BASE}/v1/jobs/${job.id}` })).data;
+    }
+
+    if (job.status === "failed") {
+        throw failed(job, z);
+    }
+
+    // A long video is still running: the sample stands in for its fields, so
+    // the next steps can be set up. A live run waits as long as it takes.
+    if (job.status !== "completed") {
+        return { ...module.exports.operation.sample, id: job.id, status: job.status };
+    }
+
+    return finished(z, job);
+}
+
 // Compressing a video can take minutes, longer than a Zap step may run. So the
 // job is started with a callback: the API answers at once, and calls Zapier
 // back when the file is ready, which continues the step in performResume.
 async function perform(z, bundle) {
+    if (bundle.meta && bundle.meta.isLoadingSample) {
+        return performTest(z, bundle);
+    }
+
     const response = await z.request({
         method: "POST",
         url: `${BASE}/v1/fetch`,
