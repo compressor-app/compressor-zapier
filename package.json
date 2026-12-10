@@ -1,0 +1,23 @@
+{
+  "name": "compressor-zapier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compressor for Zapier: compress, convert and resize images, video, audio and documents in a Zap",
+  "author": "Compressor",
+  "license": "MIT",
+  "homepage": "https://compressor.app",
+  "repository": { "type": "git", "url": "https://github.com/compressor-app/compressor-zapier" },
+  "main": "index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "zapier-platform validate",
+    "push": "zapier-platform push"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "zapier-platform-cli": "19.4.0"
+  }
+}
