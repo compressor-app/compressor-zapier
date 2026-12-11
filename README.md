@@ -2,6 +2,8 @@
 
 The [Compressor](https://compressor.app) integration for Zapier: compress, convert and resize images, video, audio, PDFs and documents inside a Zap.
 
+Overview, examples and recipes: [compressor.app/integrations/zapier](https://compressor.app/integrations/zapier)
+
 ## What it offers
 
 | Step | What it does |
