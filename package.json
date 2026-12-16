@@ -5,7 +5,7 @@
   "description": "Compressor for Zapier: compress, convert and resize images, video, audio and documents in a Zap",
   "author": "Compressor",
   "license": "MIT",
-  "homepage": "https://compressor.app",
+  "homepage": "https://compressor.app/integrations/zapier",
   "repository": { "type": "git", "url": "https://github.com/compressor-app/compressor-zapier" },
   "main": "index.js",
   "engines": { "node": ">=22" },
