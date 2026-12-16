@@ -2,6 +2,8 @@
 
 > **Try Compressor free.** Every account starts with 200 MB of compression and full API access. No credit card needed. [Create a free account](https://app.compressor.app/signup?utm_source=github&utm_medium=readme&utm_campaign=compressor-zapier)
 
+[![Watch the 32-second video: Compressor for Zapier](https://compressor.app/assets/images/videos/zapier-play.jpg)](https://compressor.app/videos/zapier)
+
 The [Compressor](https://compressor.app) integration for Zapier: compress, convert and resize images, video, audio, PDFs and documents inside a Zap.
 
 Overview, examples and recipes: [compressor.app/integrations/zapier](https://compressor.app/integrations/zapier)
